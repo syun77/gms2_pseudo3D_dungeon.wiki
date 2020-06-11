@@ -186,9 +186,9 @@ else {
 ### 2.前進・後退
 Stepイベントの後半で、プレイヤーの前進・後退を行っています。
 
-```
-var xnext = xpos; // 移動座標(X)
-var ynext = ypos; // 移動座標(Y)
+```js
+var xnext = xpos; // 移動先の座標(X)
+var ynext = ypos; // 移動先の座標(Y)
 if(keyboard_check_pressed(vk_up)) {
   // 前進する.
   var vec = dir_to_vec(dir); // 移動量を取得する.
@@ -202,10 +202,11 @@ else if(keyboard_check_pressed(vk_down)) {
   ynext -= vec[1]; // 移動方向が逆になる.
 }
 
+// 移動するかどうかをチェックする.
 if(xpos != xnext or ypos != ynext) {
   // 前フレームと座標が異なるので移動する
   if(0 <= xnext and xnext < dg_width and 0 <= ynext and ynext < dg_height) {
-    // 移動先が領域内なので移動可能
+    // 移動先がダンジョンマップの領域内なので移動可能
     var v = map[# xnext, ynext];
     if(v != eChip.Wall) {
       // 壁でなければ移動可能
@@ -220,3 +221,14 @@ if(xpos != xnext or ypos != ynext) {
 }
 ```
 
+まず、上キー or 下キーの入力があった場合には `dir_to_vec()` で移動量を取得し、`xnext / ynext` に移動量を加算します。
+そして現在の座標と移動先の座標を比較し、値に更新があった場合には移動判定を行います。
+
+1. xnext / ynext が ダンジョンマップの領域内に存在するか
+2. xnext / ynext のチップが `eChip.Wall` (壁) でないかどうか
+
+上記2つの条件を満たした場合のみ移動処理を行います。
+もし、階段やアイテム、敵などのギミックを実装する場合は、この移動後に何らかの判定処理を行う必要があります（接触したら階段に登って次の回に進む、アイテムを獲得する、敵とのバトルが始まる……など）
+
+## Drawイベント
+最後に、疑似3Dダンジョンの描画です。
