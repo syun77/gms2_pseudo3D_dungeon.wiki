@@ -93,3 +93,32 @@ dir = eDir.Left;
 ### Draw GUIイベント
 Draw GUIイベントではミニマップの描画を行っています。
 ![](https://github.com/syun77/gms2_pseudo3D_dungeon/blob/master/docs/002.png)
+
+まずは格子状の線（グリッド）の描画です。」
+
+```js
+// グリッド線
+draw_set_color(c_silver);
+
+// ミニマップのチップあたりのサイズ (px)
+var unit   = minimap_unit;
+
+// マップの範囲を決める
+var left   = 640; // 左
+var top    = 32;  // 上
+var right  = left + (dg_width  * unit); // 右
+var bottom = top  + (dg_height * unit); // 下
+
+// グリッドを描画
+for(var i = 0; i < dg_width+1; i++) {
+  var x1 = left + (unit * i);
+  var y1 = top;
+  draw_line(x1, y1, x1, bottom);
+}
+for(var j = 0; j < dg_height+1; j++) {
+  var x1 = left;
+  var y1 = top + (unit * j);
+  draw_line(x1, y1, right, y1);
+}
+```
+
