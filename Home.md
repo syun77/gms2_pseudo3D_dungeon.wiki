@@ -19,22 +19,21 @@
        +-- dir_turn: 現在の向きを旋回した方向に対する新しい向きを取得する
 ```
 
-# コード解説
-## obj_Dungeonの概要
+# obj_Dungeonの概要
 
 * Createイベント：ダンジョンに必要な定数の定義。ダンジョンデータの生成
 * Stepイベント：プレイヤーの旋回・前進・後退
 * Drawイベント：疑似3Dの壁の描画
 * Draw GUIイベント：ミニマップの描画
 
-### Createイベント
+## Createイベント
 Createイベントでは以下のことを行っています
 
 1. ダンジョンで使用する定数とサイズの決定
 2. ダンジョンの生成
 3. プレイヤーの初期位置と向きを設定
 
-#### 1. ダンジョンで使用する定数とサイズの決定
+### 1. ダンジョンで使用する定数とサイズの決定
 
 ```cpp
 // ダンジョンのサイズ (7x9)
@@ -60,7 +59,7 @@ enum eChip {
 };
 ```
 
-#### 2. ダンジョンの生成
+### 2. ダンジョンの生成
 `dg_width` `dg_height` をもとに以下の処理でダンジョンを生成しています。
 
 ```cpp
@@ -79,7 +78,7 @@ map[# 4, 2] = eChip.Wall;
 
 ![](https://github.com/syun77/gms2_pseudo3D_dungeon/blob/master/docs/001.png)
 
-#### 3. プレイヤーの初期情報の設定
+### 3. プレイヤーの初期情報の設定
 最後にプレイヤーの初期座標と向きを設定しています。
 
 ```cpp
@@ -90,7 +89,7 @@ ypos = 0;
 dir = eDir.Left;
 ```
 
-### Draw GUIイベント
+## Draw GUIイベント
 Draw GUIイベントではミニマップの描画を行っています。
 ![](https://github.com/syun77/gms2_pseudo3D_dungeon/blob/master/docs/002.png)
 
