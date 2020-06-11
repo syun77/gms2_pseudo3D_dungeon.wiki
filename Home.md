@@ -60,3 +60,20 @@ enum eChip {
 };
 ```
 
+これをもとに以下の処理でダンジョンを生成しています。
+
+```js
+// ds_grid で2次元のデータを生成
+map = ds_grid_create(dg_width, dg_height);
+// 何もない状態に初期化
+ds_grid_clear(map, eChip.None);
+
+// 壁を置く
+map[# 1, 2] = eChip.Wall;
+map[# 2, 2] = eChip.Wall;
+map[# 4, 4] = eChip.Wall;
+map[# 5, 3] = eChip.Wall;
+map[# 4, 2] = eChip.Wall;
+```
+
+
