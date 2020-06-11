@@ -81,7 +81,7 @@ map[# 4, 2] = eChip.Wall;
 ![](https://github.com/syun77/gms2_pseudo3D_dungeon/blob/master/docs/001.png)
 
 ### 3. プレイヤーの初期情報の設定
-最後にプレイヤーの初期座標と向きを設定しています。
+Createイベントの最後の部分では、プレイヤーの初期座標と向きを設定しています。
 
 ```cpp
 // プレイヤーの初期座標を設定
@@ -179,6 +179,43 @@ else {
   case eDir.Top:   return eDir.Right;
   case eDir.Right: return eDir.Bottom;
   default:         return eDir.Left;
+  }
+}
+```
+
+### 2.前進・後退
+Stepイベントの後半で、プレイヤーの前進・後退を行っています。
+
+```
+var xnext = xpos; // 移動座標(X)
+var ynext = ypos; // 移動座標(Y)
+if(keyboard_check_pressed(vk_up)) {
+  // 前進する.
+  var vec = dir_to_vec(dir); // 移動量を取得する.
+  xnext += vec[0];
+  ynext += vec[1];
+}
+else if(keyboard_check_pressed(vk_down)) {
+  // 後ろに進む.
+  var vec = dir_to_vec(dir); // 移動量を取得する
+  xnext -= vec[0]; // 移動方向が逆になる.
+  ynext -= vec[1]; // 移動方向が逆になる.
+}
+
+if(xpos != xnext or ypos != ynext) {
+  // 前フレームと座標が異なるので移動する
+  if(0 <= xnext and xnext < dg_width and 0 <= ynext and ynext < dg_height) {
+    // 移動先が領域内なので移動可能
+    var v = map[# xnext, ynext];
+    if(v != eChip.Wall) {
+      // 壁でなければ移動可能
+      xpos = xnext;
+      ypos = ynext;
+    }
+    else {
+      // 移動不可.
+      show_debug_message("opps!");
+    }
   }
 }
 ```
