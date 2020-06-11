@@ -90,3 +90,6 @@ ypos = 0;
 dir = eDir.Left;
 ```
 
+### Draw GUIイベント
+Draw GUIイベントではミニマップの描画を行っています。
+![](https://github.com/syun77/gms2_pseudo3D_dungeon/blob/master/docs/002.png)
