@@ -122,6 +122,10 @@ for(var j = 0; j < dg_height+1; j++) {
 }
 ```
 
-これにより、以下のようなに線が引かれます。
+この記述で、以下のように線が引かれます。
 
 ![](https://github.com/syun77/gms2_pseudo3D_dungeon/blob/master/docs/003.png)
+
+次に、チップの中身の描画です。
+
+![](https://github.com/syun77/gms2_pseudo3D_dungeon/blob/master/docs/004.png)
