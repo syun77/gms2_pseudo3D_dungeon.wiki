@@ -134,3 +134,52 @@ for(var j = 0; j < dg_height+1; j++) {
 `map` に格納したダンジョンデータを調べて、`eChip.Wall` であれば壁チップを描画しています。今後、もし階段や敵、アイテムを実装するのであれば色を増やす、もしくはアイコン画像を描画するようにします。
 
 ## Stepイベント
+Stepイベントではプレイヤーの移動に関する処理を行っています。
+
+1. 向きの旋回
+2. 前進 or 後退
+
+### 1.向きの旋回
+旋回するコードは以下の通りです。
+
+```js
+if(keyboard_check_pressed(vk_left)) {
+  // 左キーで左を向く.
+  dir = dir_turn(dir, true);
+}
+else if(keyboard_check_pressed(vk_right)) {
+  // 右キーで右を向く.
+  dir = dir_turn(dir, false);
+}
+```
+
+`dir_turn()` では以下の記述で回転方向に対応する新しい向きを返しています。
+
+```js
+/// @description 回転させた向きを取得する.
+/// @param dir 現在の方向 (eDir)
+/// @param is_left 左を向くかどうか
+/// @return 新しい方向 (eDir)
+var dir = argument0; // 現在の方向
+var is_left = argument1; // 左を向くかどうか
+
+if(is_left) {
+  // 左に旋回
+  switch(dir) {
+  case eDir.Left:  return eDir.Bottom;
+  case eDir.Top:   return eDir.Left;
+  case eDir.Right: return eDir.Top;
+  default:         return eDir.Right;
+  }
+}
+else {
+  // 右に旋回
+  switch(dir) {
+  case eDir.Left:  return eDir.Top;
+  case eDir.Top:   return eDir.Right;
+  case eDir.Right: return eDir.Bottom;
+  default:         return eDir.Left;
+  }
+}
+```
+
