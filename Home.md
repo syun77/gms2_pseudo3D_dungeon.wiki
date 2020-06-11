@@ -94,7 +94,7 @@ dir = eDir.Left;
 Draw GUIイベントではミニマップの描画を行っています。
 ![](https://github.com/syun77/gms2_pseudo3D_dungeon/blob/master/docs/002.png)
 
-まずは格子状の線（グリッド）の描画です。」
+まずは格子状の線（グリッド）の描画です。
 
 ```js
 // グリッド線
@@ -122,3 +122,6 @@ for(var j = 0; j < dg_height+1; j++) {
 }
 ```
 
+これにより、以下のようなに線が引かれます。
+
+![](https://github.com/syun77/gms2_pseudo3D_dungeon/blob/master/docs/003.png)
