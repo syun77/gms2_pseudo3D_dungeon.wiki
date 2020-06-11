@@ -28,3 +28,32 @@
 * Draw GUIイベント：ミニマップの描画
 
 ### Createイベント
+Createイベントでは以下のことを行っています
+
+1. ダンジョンで使用する定数とサイズの決定
+2. ダンジョンの生成
+3. プレイヤーの初期位置と向きを設定
+
+#### 1. ダンジョンで使用する定数とサイズの決定
+
+```js
+// dungeon size.
+dg_width  = 7;
+dg_height = 9;
+
+minimap_unit = 32;
+
+// direction.
+enum eDir {
+	None,
+	Left,
+	Top,
+	Right,
+	Bottom,
+};
+
+enum eChip {
+	None,
+	Wall,
+};
+```
