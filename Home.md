@@ -76,4 +76,4 @@ map[# 5, 3] = eChip.Wall;
 map[# 4, 2] = eChip.Wall;
 ```
 
-
+![](https://github.com/syun77/gms2_pseudo3D_dungeon/blob/master/docs/001.png)
