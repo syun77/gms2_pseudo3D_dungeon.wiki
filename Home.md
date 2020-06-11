@@ -129,3 +129,5 @@ for(var j = 0; j < dg_height+1; j++) {
 次に、チップの中身の描画です。
 
 ![](https://github.com/syun77/gms2_pseudo3D_dungeon/blob/master/docs/004.png)
+
+`map` に格納したダンジョンデータを調べて、`eChip.Wall` であれば壁チップを描画しています。今後、もし階段や敵、アイテムを実装するのであれば色を増やす、もしくはアイコン画像を描画するようにします。
