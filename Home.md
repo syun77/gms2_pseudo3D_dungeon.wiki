@@ -37,23 +37,26 @@ Createイベントでは以下のことを行っています
 #### 1. ダンジョンで使用する定数とサイズの決定
 
 ```js
-// dungeon size.
+// ダンジョンのサイズ (7x9)
 dg_width  = 7;
 dg_height = 9;
 
+// ミニマップを描画するときのチップあたりのサイズ(px)
 minimap_unit = 32;
 
-// direction.
+// 向きの定数
 enum eDir {
-	None,
-	Left,
-	Top,
-	Right,
-	Bottom,
+  None,   // なし
+  Left,   // 左
+  Top,    // 上
+  Right,  // 右
+  Bottom, // 下
 };
 
+// ダンジョンのチップ情報
 enum eChip {
-	None,
-	Wall,
+  None, // 何もなし
+  Wall, // 壁
 };
 ```
+
