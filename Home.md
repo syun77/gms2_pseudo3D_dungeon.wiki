@@ -36,7 +36,7 @@ Createイベントでは以下のことを行っています
 
 #### 1. ダンジョンで使用する定数とサイズの決定
 
-```js
+```cpp
 // ダンジョンのサイズ (7x9)
 dg_width  = 7;
 dg_height = 9;
@@ -60,9 +60,10 @@ enum eChip {
 };
 ```
 
-これをもとに以下の処理でダンジョンを生成しています。
+#### 2. ダンジョンの生成
+`dg_width` `dg_height` をもとに以下の処理でダンジョンを生成しています。
 
-```js
+```cpp
 // ds_grid で2次元のデータを生成
 map = ds_grid_create(dg_width, dg_height);
 // 何もない状態に初期化
@@ -77,3 +78,15 @@ map[# 4, 2] = eChip.Wall;
 ```
 
 ![](https://github.com/syun77/gms2_pseudo3D_dungeon/blob/master/docs/001.png)
+
+#### 3. プレイヤーの初期情報の設定
+最後にプレイヤーの初期座標と向きを設定しています。
+
+```cpp
+// プレイヤーの初期座標を設定
+xpos = 0;
+ypos = 0;
+// 向きを設定
+dir = eDir.Left;
+```
+
