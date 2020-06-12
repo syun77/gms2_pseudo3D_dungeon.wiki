@@ -318,3 +318,39 @@ GameMakerは簡易的な三角形描画関数 `draw_triangle()` があるので�
   x2 = x3; // 3番目を次の2番目として使用する
   y2 = y3; // 3番目を次の2番目として使用する
 ```
+
+最後に実際の壁の描画です。
+
+```js
+// 壁リストを作成.
+var wall_list = [
+  back_left, back_center, back_right,
+  middle_left, middle_center, middle_right,
+  front_left, front_center, front_right
+];
+
+// 視界テーブルを取得する
+var view_tbl = dir_get_viewtbl(dir);
+
+// 壁の描画
+for(var i = 0; i < array_length_1d(view_tbl); i+=2) {
+  // 視界テーブルと現在の座標を足し込んでチェックする地点を計算する
+  var px = xpos + view_tbl[i];
+  var py = ypos + view_tbl[i+1];
+  
+  // ダンジョンの領域外かどうかをチェック
+  var is_out_range = (px < 0 || dg_width <= px || py < 0 || dg_height <= py);
+  if(map[# px, py] == eChip.Wall or is_out_range) {
+    // 指定の地点に壁がある。または領域外
+    var idx = i/2; // "i"の値は(x,y)で2倍の値となっているので2で割る
+    // 壁の明るさを計算 (奥にあるほど暗い)
+    var brightness = 48 + (16 * floor(idx/3)); // (0,1,2 => 48) (3,4,5 => 64) (6,7,8 => 80)
+    var color = make_color_hsv(0, 0, brightness);
+    draw_set_color(color);
+    // 視界の位置に対応する壁配列を取得
+    var wall = wall_list[idx];
+    // 壁を描画
+    dg_draw_wall_from_array(0, 0, wall, wall_unit);
+  }
+}
+```
