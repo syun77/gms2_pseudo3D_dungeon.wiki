@@ -311,4 +311,10 @@ GameMakerは簡易的な三角形描画関数 `draw_triangle()` があるので�
 
 ![](https://github.com/syun77/gms2_pseudo3D_dungeon/blob/master/docs/007.png)
 
-前回の3番目の頂点が
+このように前回の3番目の頂点が今回の2番目の頂点となるため、以下の記述で頂点の入れ替えを行っています。
+
+```js
+  // Triangle fan.
+  x2 = x3; // 3番目を次の2番目として使用する
+  y2 = y3; // 3番目を次の2番目として使用する
+```
