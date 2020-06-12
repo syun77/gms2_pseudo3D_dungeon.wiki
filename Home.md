@@ -251,3 +251,54 @@ var bg_floor = [6,10,10,10,16,16, 0,16];
 ```
 
 たくさんの数値が並んでいて大変なプログラムに見えるかもしれませんが、やっていることは http://2dgames.jp/2012/05/21/擬似3dダンジョンの作成方法/ のページに書いてあるダンジョンの壁の頂点情報を定義しているだけです。
+
+この頂点データを使って壁を描画します。
+
+```js
+// 壁の1単位あたりのサイズ(px).
+var wall_unit = 32;
+
+// 通路の描画
+draw_set_color(make_color_hsv(0, 0, 24)); // 暗めの灰色.
+dg_draw_wall_from_array(0, 0, bg_back, wall_unit);
+dg_draw_wall_from_array(0, 0, bg_floor, wall_unit);
+```
+
+`wall_unit` は壁の1単位あたりのサイズです。通路・壁は `dg_draw_wall_from_array()` を使用して描画します。
+`dg_draw_wall_from_array()` は、指定された頂点の配列を使用して多角形の描画を行います。
+
+dg_draw_wall_from_array() は以下のように記述しています。
+
+```js
+/// @description 壁の描画.
+var xbase     = argument0; // 描画開始の左上座標(X)
+var ybase     = argument1; // 描画開始の左上座標(Y)
+var array     = argument2; // 頂点配列
+var wall_unit = argument3; // 描画単位
+
+// 最初の頂点.
+var x1 = array[0]; var y1 = array[1];
+// 2つめの頂点.
+var x2 = array[2]; var y2 = array[3];
+for(var i = 4; i < array_length_1d(array); i+=2) {
+  // 3つめの頂点.
+  var x3 = array[i];
+  var y3 = array[i+1];
+
+  // 三角形を描画.
+  draw_triangle(
+    xbase + x1*wall_unit, ybase + y1*wall_unit, 
+    xbase + x2*wall_unit, ybase + y2*wall_unit, 
+    xbase + x3*wall_unit, ybase + y3*wall_unit, 
+    false);
+			
+  // Triangle fan.
+  x2 = x3;
+  y2 = y3;
+}
+```
+
+GameMakerは簡易的な三角形描画関数 `draw_triangle()` があるのでそれを使って、複数の三角形を描画しています。
+この描画方法について解説すると、ここで使用している頂点データは以下のような時計回りの順番で定義しています。
+
+![](https://github.com/syun77/gms2_pseudo3D_dungeon/blob/master/docs/005.png)
