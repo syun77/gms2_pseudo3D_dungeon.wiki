@@ -344,7 +344,8 @@ for(var i = 0; i < array_length_1d(view_tbl); i+=2) {
     // 指定の地点に壁がある。または領域外
     var idx = i/2; // "i"の値は(x,y)で2倍の値となっているので2で割る
     // 壁の明るさを計算 (奥にあるほど暗い)
-    var brightness = 48 + (16 * floor(idx/3)); // (0,1,2 => 48) (3,4,5 => 64) (6,7,8 => 80)
+    // (0,1,2 => 48) (3,4,5 => 64) (6,7,8 => 80)
+    var brightness = 48 + (16 * floor(idx/3));
     var color = make_color_hsv(0, 0, brightness);
     draw_set_color(color);
     // 視界の位置に対応する壁配列を取得
