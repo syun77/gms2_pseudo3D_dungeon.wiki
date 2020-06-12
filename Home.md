@@ -302,3 +302,7 @@ GameMakerは簡易的な三角形描画関数 `draw_triangle()` があるので�
 この描画方法について解説すると、ここで使用している頂点データは以下のような時計回りの順番で定義しています。
 
 ![](https://github.com/syun77/gms2_pseudo3D_dungeon/blob/master/docs/005.png)
+
+これを先頭から順番に三角形を描いていきます。
+
+![](https://github.com/syun77/gms2_pseudo3D_dungeon/blob/master/docs/006.png)
