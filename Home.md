@@ -355,3 +355,47 @@ for(var i = 0; i < array_length_1d(view_tbl); i+=2) {
   }
 }
 ```
+
+`dir_get_viewtbl()` は現在の向きに対する視界テーブルを取得するスクリプトです。
+
+```js
+/// @description 指定の向きに対応する視界テーブルを取得する
+/// @param dir 向き
+/// @return 視界テーブル
+
+// 向き
+var dir = argument0;
+
+switch(dir) {
+case eDir.Left:
+  return [
+    -2,  1,-2,  0,-2, -1,
+    -1,  1,-1,  0,-1, -1,
+     0,  1, 0,  0, 0, -1
+  ];
+	
+case eDir.Top:
+  return [
+    -1, -2, 0, -2, 1, -2,
+    -1, -1, 0, -1, 1, -1,
+    -1,  0, 0,  0, 1,  0
+  ];
+
+case eDir.Right:
+  return [
+     2, -1, 2,  0, 2,  1,
+     1, -1, 1,  0, 1,  1,
+     0, -1, 0,  0, 0,  1
+  ];
+	
+case eDir.Bottom:
+default:
+  return [
+     1,  2, 0,  2,-1,  2,
+     1,  1, 0,  1,-1,  1,
+     1,  0, 0,  0,-1,  0
+  ];
+}
+```
+
+![](https://github.com/syun77/gms2_pseudo3D_dungeon/blob/master/docs/008.png)
